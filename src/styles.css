@@ -1,0 +1,226 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Aethera — Mental Wellbeing Platform
+ * Dark, immersive, sanctuary aesthetic.
+ * Deep obsidian base, nebula indigo + stellar teal accents.
+ * All colors in oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-nebula: var(--nebula);
+  --color-stellar: var(--stellar);
+  --color-aurora: var(--aurora);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --shadow-glow-nebula: 0 0 60px -10px oklch(0.65 0.2 280 / 0.45);
+  --shadow-glow-stellar: 0 0 60px -10px oklch(0.78 0.14 180 / 0.4);
+  --shadow-elevated: 0 30px 80px -20px oklch(0 0 0 / 0.6);
+
+  --gradient-aurora: linear-gradient(
+    135deg,
+    oklch(0.65 0.2 280) 0%,
+    oklch(0.78 0.14 180) 100%
+  );
+  --gradient-radial-glow: radial-gradient(
+    ellipse at top,
+    oklch(0.65 0.2 280 / 0.18) 0%,
+    transparent 60%
+  );
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Obsidian / midnight base */
+  --background: oklch(0.13 0.02 270);
+  --foreground: oklch(0.96 0.01 260);
+
+  --surface: oklch(0.17 0.025 270);
+  --surface-elevated: oklch(0.21 0.03 270);
+
+  --card: oklch(0.17 0.025 270);
+  --card-foreground: oklch(0.96 0.01 260);
+
+  --popover: oklch(0.18 0.028 270);
+  --popover-foreground: oklch(0.96 0.01 260);
+
+  /* Nebula indigo as primary brand */
+  --primary: oklch(0.7 0.18 280);
+  --primary-foreground: oklch(0.13 0.02 270);
+
+  --secondary: oklch(0.24 0.03 270);
+  --secondary-foreground: oklch(0.96 0.01 260);
+
+  --muted: oklch(0.22 0.025 270);
+  --muted-foreground: oklch(0.65 0.02 270);
+
+  --accent: oklch(0.78 0.14 180);
+  --accent-foreground: oklch(0.13 0.02 270);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.7 0.18 280);
+
+  /* Brand accents */
+  --nebula: oklch(0.7 0.18 280);
+  --stellar: oklch(0.78 0.14 180);
+  --aurora: oklch(0.75 0.16 320);
+
+  --chart-1: oklch(0.7 0.18 280);
+  --chart-2: oklch(0.78 0.14 180);
+  --chart-3: oklch(0.75 0.16 320);
+  --chart-4: oklch(0.82 0.15 90);
+  --chart-5: oklch(0.65 0.2 25);
+
+  --sidebar: oklch(0.15 0.025 270);
+  --sidebar-foreground: oklch(0.96 0.01 260);
+  --sidebar-primary: oklch(0.7 0.18 280);
+  --sidebar-primary-foreground: oklch(0.13 0.02 270);
+  --sidebar-accent: oklch(0.22 0.03 270);
+  --sidebar-accent-foreground: oklch(0.96 0.01 260);
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  --sidebar-ring: oklch(0.7 0.18 280);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: oklch(0.78 0.14 180 / 0.3);
+    color: oklch(0.98 0 0);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-gradient-aurora {
+    background: var(--gradient-aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .bg-gradient-aurora {
+    background: var(--gradient-aurora);
+  }
+
+  .bg-radial-glow {
+    background: var(--gradient-radial-glow);
+  }
+
+  .glass {
+    background: oklch(0.17 0.025 270 / 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+
+  .glow-nebula {
+    box-shadow: var(--shadow-glow-nebula);
+  }
+
+  .glow-stellar {
+    box-shadow: var(--shadow-glow-stellar);
+  }
+
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.05); }
+}
+
+@keyframes float-slow-alt {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-25px, 20px) scale(0.95); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 12s ease-in-out infinite;
+}
+.animate-float-slow-alt {
+  animation: float-slow-alt 14s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
