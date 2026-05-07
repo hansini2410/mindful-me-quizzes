@@ -14,16 +14,144 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      quiz_submissions: {
+        Row: {
+          answers: Json
+          band_label: string | null
+          created_at: string
+          id: string
+          quiz_id: string
+          score: number
+          user_id: string | null
+        }
+        Insert: {
+          answers?: Json
+          band_label?: string | null
+          created_at?: string
+          id?: string
+          quiz_id: string
+          score: number
+          user_id?: string | null
+        }
+        Update: {
+          answers?: Json
+          band_label?: string | null
+          created_at?: string
+          id?: string
+          quiz_id?: string
+          score?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_submissions_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quizzes: {
+        Row: {
+          bands: Json
+          created_at: string
+          created_by: string | null
+          description: string
+          estimated_minutes: number
+          feedback: string | null
+          id: string
+          is_official: boolean
+          questions: Json
+          status: Database["public"]["Enums"]["quiz_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          bands?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          estimated_minutes?: number
+          feedback?: string | null
+          id?: string
+          is_official?: boolean
+          questions?: Json
+          status?: Database["public"]["Enums"]["quiz_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          bands?: Json
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          estimated_minutes?: number
+          feedback?: string | null
+          id?: string
+          is_official?: boolean
+          questions?: Json
+          status?: Database["public"]["Enums"]["quiz_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
+      quiz_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +278,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+      quiz_status: ["pending", "approved", "rejected"],
+    },
   },
 } as const
