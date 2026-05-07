@@ -41,7 +41,7 @@ function Index() {
                 <span className="relative z-10">Begin the check-in</span>
               </Link>
               <Link
-                to="/"
+                to="/quizzes"
                 className="inline-flex items-center gap-2 px-4 py-3 text-sm text-muted-foreground transition hover:text-foreground"
               >
                 <span>Browse community quizzes</span>
